@@ -17,18 +17,20 @@ export async function buildApp() {
 
   // ✅ MANUAL BASIC AUTH (NO HANG POSSIBLE)
   app.addHook("onRequest", (req, reply, done) => {
+    // Allow CORS preflight
     if (req.method === "OPTIONS") {
       done();
       return;
     }
 
     const auth = req.headers.authorization;
+
     if (!auth || !auth.startsWith("Basic ")) {
       reply
         .code(401)
         .header("WWW-Authenticate", 'Basic realm="secure"')
         .send({ message: "Unauthorized" });
-      return;
+      return; // 🔑 STOP lifecycle
     }
 
     const decoded = Buffer.from(auth.split(" ")[1], "base64").toString();
@@ -39,10 +41,10 @@ export async function buildApp() {
       password !== process.env.BASIC_AUTH_PASSWORD
     ) {
       reply.code(401).send({ message: "Unauthorized" });
-      return;
+      return; // 🔑 STOP lifecycle
     }
 
-    done(); // 🔑 ALWAYS CALLED
+    done(); // ✅ Only call done on SUCCESS
   });
 
   await app.register(bookingRoutes, {

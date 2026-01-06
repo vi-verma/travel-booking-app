@@ -150,3 +150,9 @@ Material UI was used for a clean, production-ready UI.
 Manual Basic Auth was implemented after identifying lifecycle issues with plugin-based approaches, ensuring predictable and stable behavior.
 
 Controllers remain lightweight, while routes define request contracts.
+
+## Running with Docker (Recommended)
+
+```bash
+docker compose up --build
+```
